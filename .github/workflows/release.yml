@@ -238,7 +238,6 @@ jobs:
       - name: Publish larpshell to AUR
         env:
           AUR_USERNAME: ${{ secrets.AUR_USERNAME }}
-          AUR_EMAIL: ${{ secrets.AUR_EMAIL }}
           VER: ${{ needs.create-release.outputs.version }}
         run: |
           git clone --depth 1 ssh://aur@aur.archlinux.org/larpshell.git /tmp/aur-larpshell
@@ -246,7 +245,7 @@ jobs:
           cp aur/larpshell/.SRCINFO /tmp/aur-larpshell/.SRCINFO
           cd /tmp/aur-larpshell
           git config user.name "$AUR_USERNAME"
-          git config user.email "$AUR_EMAIL"
+          git config user.email "37777261+uwuclxdy@users.noreply.github.com"
           git add PKGBUILD .SRCINFO
           git diff --cached --quiet && echo "No changes to push" || {
             git commit -m "upgpkg: larpshell ${VER}"
@@ -256,14 +255,13 @@ jobs:
       - name: Publish larpshell-git to AUR
         env:
           AUR_USERNAME: ${{ secrets.AUR_USERNAME }}
-          AUR_EMAIL: ${{ secrets.AUR_EMAIL }}
         run: |
           git clone --depth 1 ssh://aur@aur.archlinux.org/larpshell-git.git /tmp/aur-larpshell-git
           cp aur/larpshell-git/PKGBUILD /tmp/aur-larpshell-git/PKGBUILD
           cp aur/larpshell-git/.SRCINFO /tmp/aur-larpshell-git/.SRCINFO
           cd /tmp/aur-larpshell-git
           git config user.name "$AUR_USERNAME"
-          git config user.email "$AUR_EMAIL"
+          git config user.email "37777261+uwuclxdy@users.noreply.github.com"
           git add PKGBUILD .SRCINFO
           git diff --cached --quiet && echo "No changes to push" || {
             git commit -m "update: larpshell-git PKGBUILD"
